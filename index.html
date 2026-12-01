@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Zid School · Prototype</title>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=Figtree:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F4F6FC;--cd:#fff;--ink:#151A33;--mu:#5B6385;--pri:#2D3FB5;--on:#fff;--ac:#F3B33D;--ok:#14946F;--ko:#C63D4F;--ln:#E1E5F2;--ti:#E8ECFB;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0F1226;--cd:#181C3A;--ink:#EEF0FB;--mu:#A2A9CC;--pri:#8C9BFF;--on:#0F1226;--ok:#3DD6A3;--ko:#FF7A8A;--ln:#2A2F57;--ti:#222752;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0F1226;--cd:#181C3A;--ink:#EEF0FB;--mu:#A2A9CC;--pri:#8C9BFF;--on:#0F1226;--ok:#3DD6A3;--ko:#FF7A8A;--ln:#2A2F57;--ti:#222752;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 Figtree,system-ui,sans-serif}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--cd);z-index:30}
+h1,h2,h3{font-family:'Bricolage Grotesque',Figtree,system-ui,sans-serif;line-height:1.15;margin:0 0 6px}
+h1{font-size:clamp(26px,5vw,36px);font-weight:800}h2{font-size:22px}h3{font-size:18px}
+p{margin:4px 0 12px}
+.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--cd);border-bottom:1px solid var(--ln);display:flex;align-items:center;gap:10px;padding:10px 16px}
+.logo{width:34px;height:34px;border-radius:10px;background:var(--pri);color:var(--on);display:grid;place-items:center;font:800 20px 'Bricolage Grotesque',sans-serif}
+.shell{display:grid;max-width:1120px;margin:auto}
+nav.side{display:none}
+nav.bot{position:fixed;left:0;right:0;bottom:0;display:flex;background:var(--cd);border-top:1px solid var(--ln);padding:6px 4px calc(6px + env(safe-area-inset-bottom,0px));z-index:20}
+.nv{flex:1;border:0;background:none;color:var(--mu);font:600 12px Figtree,system-ui,sans-serif;padding:6px 2px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:2px;border-radius:12px}
+.nv b{font-size:20px;line-height:1}.nv[aria-current]{color:var(--pri);background:var(--ti)}
+main{padding:18px 16px 100px;min-width:0}
+@media(min-width:860px){.shell{grid-template-columns:230px 1fr}nav.bot{display:none}nav.side{display:flex;flex-direction:column;gap:4px;padding:20px 12px;position:sticky;top:62px;align-self:start}.nv{flex:none;flex-direction:row;font-size:15px;padding:10px 12px;gap:12px;text-align:left}.nv b{width:24px}main{padding:28px 32px 48px}}
+.card{background:var(--cd);border:1px solid var(--ln);border-radius:16px;padding:16px}
+.g{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));margin:12px 0}
+.btn{border:0;border-radius:12px;padding:11px 16px;font:700 15px Figtree,system-ui,sans-serif;background:var(--pri);color:var(--on);cursor:pointer}
+.btn.s{background:var(--ti);color:var(--pri)}.btn.a{background:var(--ac);color:#1c1500}.btn[disabled]{opacity:.5}
+.btn:focus-visible,.nv:focus-visible,.chip:focus-visible,input:focus-visible,.pick:focus-visible{outline:3px solid var(--ac);outline-offset:2px}
+.chip{border:1px solid var(--ln);background:var(--cd);color:var(--ink);border-radius:99px;padding:7px 14px;font:600 14px Figtree,system-ui,sans-serif;cursor:pointer;white-space:nowrap}
+.chip[aria-pressed=true]{background:var(--pri);color:var(--on);border-color:var(--pri)}
+.sc{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px}
+.bar{height:8px;border-radius:9px;background:var(--ti);overflow:hidden}.bar i{display:block;height:100%;border-radius:9px}
+.mu{color:var(--mu);font-size:14px}.row{display:flex;align-items:center;gap:12px}.sp{flex:1}.w{flex-wrap:wrap}
+.lk{background:var(--ac);color:#1c1500;font:700 11px Figtree,sans-serif;padding:2px 8px;border-radius:9px}
+.ok{background:var(--ok);color:#fff;font:700 11px Figtree,sans-serif;padding:2px 8px;border-radius:9px}
+.big{font:800 30px 'Bricolage Grotesque',sans-serif}
+.ico{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;color:#fff;font:800 18px 'Bricolage Grotesque',sans-serif;flex:none}
+.vid{aspect-ratio:16/9;border-radius:16px;background:#151A33;color:#fff;display:grid;place-items:center;text-align:center;padding:16px;margin:12px 0}
+.play{width:64px;height:64px;border-radius:50%;border:0;background:var(--ac);font-size:24px;cursor:pointer}
+.li{display:flex;gap:12px;align-items:center;padding:12px;border-radius:14px;cursor:pointer;border:1px solid var(--ln);background:var(--cd);margin-bottom:8px;text-align:left;width:100%;color:inherit;font:inherit}
+.pick{display:block;width:100%;text-align:left;border:2px solid var(--ln);background:var(--cd);color:inherit;font:600 16px Figtree,sans-serif;padding:12px 14px;border-radius:14px;margin-bottom:8px;cursor:pointer}
+.pick.ok2{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 15%,var(--cd))}.pick.ko2{border-color:var(--ko);background:color-mix(in srgb,var(--ko) 15%,var(--cd))}
+.bub{max-width:88%;padding:10px 14px;border-radius:16px;margin:6px 0;white-space:pre-wrap}
+.me{background:var(--pri);color:var(--on);margin-left:auto;border-bottom-right-radius:4px}.bt{background:var(--ti);border-bottom-left-radius:4px}
+#chat{height:min(52vh,420px);overflow-y:auto;padding:8px 2px}
+input[type=text]{flex:1;min-width:0;border:1px solid var(--ln);background:var(--cd);color:var(--ink);border-radius:12px;padding:11px 14px;font:inherit}
+.wa{background:#DCF8C6;color:#1b2b1b;border-radius:14px;padding:14px;max-width:420px;white-space:pre-wrap;box-shadow:0 1px 2px #0003}
+.bars{display:flex;align-items:flex-end;gap:8px;height:110px}.bars div{flex:1;text-align:center;font-size:12px;color:var(--mu)}.bars i{display:block;background:var(--pri);border-radius:6px 6px 0 0;margin-bottom:4px}
+.blur{filter:blur(4px);pointer-events:none;user-select:none}
+.tab{display:flex;gap:6px;overflow-x:auto;margin-bottom:12px}
+label.opt{display:flex;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid var(--ln)}
+#t{position:fixed;left:50%;bottom:90px;transform:translate(-50%,20px);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:12px;opacity:0;transition:.25s;z-index:40;pointer-events:none;max-width:90vw;text-align:center}#t.on{opacity:1;transform:translate(-50%,0)}
+@media(min-width:860px){#t{bottom:30px}}
+@media(prefers-reduced-motion:reduce){#t{transition:none}}
+</style></head><body>
+<header class="top"><div class="logo">Z</div><b style="font:800 19px 'Bricolage Grotesque',sans-serif">Zid School</b><span class="sp"></span>
+<button class="chip" id="lowb" data-a="low" aria-pressed="false">Mode low-data</button>
+<button class="btn a" id="premb" data-a="go" data-v="premium">Passer en premium</button></header>
+<div class="shell"><nav class="side" id="sn" aria-label="Navigation"></nav><main id="m"></main></div>
+<nav class="bot" id="bn" aria-label="Navigation principale"></nav><div id="t" role="status"></div>
+<script>
+const $=s=>document.querySelector(s);
+const SU=[
+{id:'maths',n:'Mathématiques',e:'∑',c:'#2D3FB5',t:'Pr. Amina',ch:['Limites et continuité','Dérivation','Suites numériques','Intégrales'],p:[85,60,30,10]},
+{id:'physique',n:'Physique-Chimie',e:'⚛',c:'#14946F',t:'Pr. Karim',ch:['Ondes mécaniques','Dipôle RC','Réactions acide-base'],p:[70,40,20]},
+{id:'svt',n:'SVT',e:'S',c:'#B8641F',t:'Pr. Salma',ch:['Respiration cellulaire','Génétique','Géologie'],p:[75,50,25]},
+{id:'fr',n:'Français',e:'Aa',c:'#A23B72',t:'Pr. Youssef',ch:['Texte argumentatif','Analyse d’une œuvre','Expression écrite'],p:[90,65,45]},
+{id:'ar',n:'Arabe',e:'ع',c:'#0C7C8C',t:'Pr. Nadia',ch:['النص الأدبي','القواعد','التعبير الكتابي'],p:[60,35,50]},
+{id:'en',n:'Anglais',e:'En',c:'#6B4FD1',t:'Pr. Sarah',ch:['Reading skills','Grammar review','Writing'],p:[80,70,40]}];
+const BANK={maths:[[`Quelle est la limite de (3x²+1)/(x²−2) quand x tend vers +∞ ?`,['0','1','3','+∞'],2],[`Quelle est la dérivée de f(x) = x³ − 2x ?`,['3x² − 2','x² − 2','3x − 2','3x²'],0],[`Suite géométrique : u₀ = 2 et q = 3. Combien vaut u₂ ?`,['6','8','12','18'],3]],
+physique:[[`Quelle est l’unité de la constante de temps τ = RC ?`,['Le farad','La seconde','L’ohm','Le volt'],1],[`Une onde mécanique transporte…`,['de la matière','de l’énergie sans transport de matière','les deux','aucun des deux'],1],[`Le pH d’une solution acide est…`,['inférieur à 7','égal à 7','supérieur à 7','égal à 14'],0]],
+svt:[[`Quel organite réalise la photosynthèse ?`,['Le noyau','La mitochondrie','Le chloroplaste','Le ribosome'],2],[`Quelle molécule porte l’information génétique ?`,['L’ADN','L’ATP','Le glucose','L’eau'],0],[`Où se déroule l’essentiel de la respiration cellulaire ?`,['Dans les mitochondries','Dans le noyau','Dans les vacuoles','Dans la membrane'],0]]};
+const NAV=[['home','Accueil','⌂'],['courses','Cours','▤'],['quiz','Quiz','✓'],['ia','Prof IA','✦'],['progress','Progrès','↗']];
+const NAV2=[['premium','Premium','★'],['parents','Parents','♥']];
+const S={v:'home',sub:'maths',ch:1,tab:'video',prem:[],ia:0,low:false,q:null,sel:[],pay:'cash',pl:false,open:{},chat:[[0,`Salam ! Je suis l’assistant IA de Zid School. Pose-moi ta question en français, en arabe ou en darija.`]]};
+try{const d=JSON.parse(localStorage.getItem('zid')||'{}');['prem','ia','low'].forEach(k=>{if(d[k]!=null)S[k]=d[k]})}catch(e){}
+const save=()=>{try{localStorage.setItem('zid',JSON.stringify({prem:S.prem,ia:S.ia,low:S.low}))}catch(e){}};
+const isP=id=>S.prem.includes(id),anyP=()=>S.prem.length>0,sub=()=>SU.find(s=>s.id==S.sub);
+const avg=s=>Math.round(s.p.reduce((a,b)=>a+b,0)/s.p.length),tot=()=>Math.round(SU.reduce((a,s)=>a+avg(s),0)/SU.length);
+const toast=m=>{const t=$('#t');t.textContent=m;t.classList.add('on');clearTimeout(toast.h);toast.h=setTimeout(()=>t.classList.remove('on'),2600)};
+const bar=(p,c)=>`<div class="bar"><i style="width:${p}%;background:${c||'var(--pri)'}"></i></div>`;
+const price=n=>n<3?n*100:250+(n-3)*100;
+const FICHE={maths1:[`Définition : f′(a) est la limite de (f(a+h) − f(a))/h quand h tend vers 0.`,`Formules : (xⁿ)′ = n·xⁿ⁻¹ ; (u·v)′ = u′v + uv′ ; (u/v)′ = (u′v − uv′)/v².`,`Le signe de f′ donne les variations de f : f′ > 0 → f croissante.`]};
+const EX={maths1:[[`Calculer f′(x) pour f(x) = x³ − 2x.`,`f′(x) = 3x² − 2.`],[`Étudier les variations de g(x) = x² − 4x.`,`g′(x) = 2x − 4. g décroît sur ]−∞ ; 2] et croît sur [2 ; +∞[.`]]};
+const IA=[[/d[ée]riv/i,`Pour dériver, applique les formules de base : (xⁿ)′ = n·xⁿ⁻¹ et (u·v)′ = u′v + uv′. Exemple : f(x) = x³ − 2x donne f′(x) = 3x² − 2.\nFhemti ? Essaie f(x) = x⁴ + x et dis-moi ce que tu trouves.`],[/limite/i,`Pour une limite en +∞ d’une fraction de polynômes, garde seulement les termes de plus haut degré. Ici (3x²+1)/(x²−2) se comporte comme 3x²/x² = 3.`],[/onde/i,`Une onde mécanique transporte de l’énergie sans transport de matière. Pense à une vague : l’eau monte et descend, mais ne voyage pas avec elle.`],[/\bpH\b|acide/i,`Le pH mesure l’acidité : inférieur à 7 = acide, égal à 7 = neutre, supérieur à 7 = basique. Veux-tu un exercice corrigé ?`],[/plan|r[ée]vis/i,`Commence par les chapitres où tu es sous 35 % : Intégrales, Suites numériques, Réactions acide-base. 20 minutes par jour suffisent. Ton plan détaillé est dans l’onglet Progrès.`]];
+const ask=t=>(IA.find(r=>r[0].test(t))||[0,`Bonne question ! Dis-moi d’abord ce que tu as déjà essayé, et on avance étape par étape. Tu peux aussi me parler en darija.`])[1];
+const lim=()=>anyP()?'illimitées':`${Math.max(0,10-S.ia)} restantes`;
+const V={};
+V.home=()=>`<h1>Salam Yassine</h1><p class="mu">${'2e Bac Sciences'} · examen blanc dans 23 jours</p>
+<div class="g"><div class="card"><div class="mu">Progression globale</div><div class="big">${tot()} %</div>${bar(tot())}</div>
+<div class="card"><div class="mu">Série d’étude</div><div class="big">6 jours</div><div class="mu">Continue demain pour 7.</div></div>
+<div class="card"><div class="mu">Questions à l’assistant IA</div><div class="big">${lim()}</div><div class="mu">${anyP()?'Agent IA de ton prof actif':'Gratuit : 10 par jour'}</div></div></div>
+<div class="card" style="border-color:var(--ac)"><div class="row w"><div class="ico" style="background:#2D3FB5">▶</div><div class="sp"><h3>Capsule du Pr. Amina</h3><div class="mu">Ses réponses aux questions de la classe sur la dérivation · 9 min</div></div>
+<button class="btn ${isP('maths')?'':'a'}" data-a="capsule" data-v="maths">${isP('maths')?'Regarder':'Débloquer · premium'}</button></div></div>
+<div class="g"><div class="card"><h3>Reprendre où tu t’es arrêté</h3><p class="mu">Mathématiques · Dérivation · Exercices</p>${bar(60)}<p></p><button class="btn" data-a="chap" data-v="maths:1">Continuer</button></div>
+<div class="card"><h3>Test de niveau</h3><p class="mu">6 questions pour savoir quoi réviser en priorité. Gratuit.</p><button class="btn s" data-a="qs" data-v="lvl">Faire le test</button></div></div>
+<h2 style="margin-top:20px">Tes matières</h2><div class="g">${SU.map(s=>`<button class="li" data-a="sub" data-v="${s.id}"><div class="ico" style="background:${s.c}">${s.e}</div><div class="sp"><b>${s.n}</b><div class="mu">${s.t} · ${avg(s)} %</div>${bar(avg(s),s.c)}</div></button>`).join('')}</div>`;
+V.courses=()=>{const s=sub();return `<h1>Cours</h1><div class="sc">${SU.map(x=>`<button class="chip" aria-pressed="${x.id==s.id}" data-a="sub" data-v="${x.id}">${x.n}</button>`).join('')}</div>
+<div class="row" style="margin:14px 0"><div class="ico" style="background:${s.c}">${s.e}</div><div class="sp"><h2 style="margin:0">${s.n}</h2><div class="mu">${s.t} · tous les cours gratuits</div></div><div class="big">${avg(s)} %</div></div>
+${s.ch.map((c,i)=>`<button class="li" data-a="chap" data-v="${s.id}:${i}"><div class="ico" style="background:${s.c}">${i+1}</div><div class="sp"><b>${c}</b><div class="mu">Vidéo · fiche · exercices corrigés</div>${bar(s.p[i],s.c)}</div><span class="mu">${s.p[i]} %</span></button>`).join('')}
+<div class="card"><div class="row w"><div class="sp"><h3>Capsule du prof ${isP(s.id)?'':lock}</h3><div class="mu">Chaque semaine, ${s.t} répond en vidéo aux questions de la classe.</div></div><button class="btn ${isP(s.id)?'':'a'}" data-a="capsule" data-v="${s.id}">${isP(s.id)?'Regarder':'Débloquer'}</button></div></div>
+<div class="row w" style="margin-top:12px"><button class="btn s" data-a="dl" data-v="Annales">Annales corrigées</button><button class="btn s" data-a="dl" data-v="Examens blancs">Examens blancs</button></div>`};
+V.lesson=()=>{const s=sub(),c=s.ch[S.ch],k=s.id+S.ch,T=[['video','Vidéo'],['fiche','Fiche'],['ex','Exercices'],['ann','Annales']];
+let b='';
+if(S.tab=='video')b=S.low?`<div class="card"><h3>Version légère</h3><p class="mu">Mode low-data actif : audio du cours (4 Mo) et fiche texte à la place de la vidéo.</p><div class="row w"><button class="btn" data-a="play">${S.pl?'Pause audio':'Écouter l’audio'}</button><button class="btn s" data-a="dl" data-v="Le cours (hors ligne)">Télécharger</button></div></div>`:`<div class="vid"><div><button class="play" data-a="play" aria-label="Lecture">${S.pl?'❚❚':'▶'}</button><p>${c} · 14 min</p><div class="mu" style="color:#bbc">Sous-titres FR · explications en darija</div></div></div>`;
+if(S.tab=='fiche')b=`<div class="card"><h3>À retenir</h3>${(FICHE[k]||[`Les définitions clés du chapitre « ${c} ».`,`Les formules et méthodes à connaître par cœur.`,`Les erreurs fréquentes à éviter à l’examen.`]).map(x=>`<p>• ${x}</p>`).join('')}<button class="btn s" data-a="dl" data-v="La fiche PDF">Télécharger la fiche</button></div>`;
+if(S.tab=='ex')b=(EX[k]||[[`Applique la méthode du cours à un cas simple de « ${c} ».`,`Correction détaillée avec les étapes et les erreurs à éviter.`],[`Exercice type examen sur « ${c} ».`,`Correction rédigée comme la attend le correcteur.`]]).map((e,i)=>`<div class="card" style="margin-bottom:10px"><b>Exercice ${i+1}</b><p>${e[0]}</p>${S.open[k+i]?`<div class="card" style="background:var(--ti)">${e[1]}</div>`:`<button class="btn s" data-a="corr" data-v="${k+i}">Voir la correction</button>`}</div>`).join('');
+if(S.tab=='ann')b=['Bac 2025 · session normale','Bac 2024 · session de rattrapage','Bac 2024 · session normale'].map(a=>`<div class="card row" style="margin-bottom:10px"><div class="sp"><b>${a}</b><div class="mu">${s.n} · énoncé et corrigé</div></div><button class="btn s" data-a="dl" data-v="${a}">Ouvrir</button></div>`).join('');
+return `<button class="chip" data-a="go" data-v="courses">← ${s.n}</button><h1 style="margin-top:12px">${c}</h1><div class="tab">${T.map(t=>`<button class="chip" aria-pressed="${S.tab==t[0]}" data-a="tab" data-v="${t[0]}">${t[1]}</button>`).join('')}</div>${b}
+<div class="card row w" style="margin-top:12px"><div class="sp"><b>Un blocage sur ce chapitre ?</b><div class="mu">Demande à l’assistant IA, à toute heure.</div></div><button class="btn" data-a="go" data-v="ia">Poser ma question</button></div>`};
+V.quiz=()=>{const q=S.q;
+if(!q)return `<h1>Quiz et test de niveau</h1><p class="mu">Gratuit et illimité. La bonne réponse s’affiche après chaque question.</p><div class="g"><div class="card"><h3>Test de niveau</h3><p class="mu">6 questions, 3 matières.</p><button class="btn" data-a="qs" data-v="lvl">Commencer</button></div>${['maths','physique','svt'].map(id=>{const s=SU.find(x=>x.id==id);return `<div class="card"><h3>${s.n}</h3><p class="mu">3 questions</p><button class="btn s" data-a="qs" data-v="${id}">Lancer le quiz</button></div>`}).join('')}</div>`;
+if(q.done){const n=q.l.length,pc=Math.round(q.sc/n*100);return `<div class="card" style="text-align:center"><div class="mu">Ton score</div><div class="big" style="font-size:56px">${q.sc}/${n}</div>${bar(pc,pc>=60?'var(--ok)':'var(--ac)')}<p>${pc>=80?'Excellent niveau, continue ainsi.':pc>=50?'Bon début. Quelques chapitres à consolider.':'Pas de panique : le plan de révision est fait pour ça.'}</p><div class="row w" style="justify-content:center"><button class="btn" data-a="go" data-v="progress">Voir mon plan de révision</button><button class="btn s" data-a="qq">Refaire un quiz</button></div></div>`}
+const [t,o,c]=q.l[q.i];
+return `<div class="row"><b>Question ${q.i+1}/${q.l.length}</b><span class="sp"></span><button class="chip" data-a="qq">Quitter</button></div>${bar((q.i)/q.l.length*100)}<h2 style="margin:18px 0 12px">${t}</h2>${o.map((x,i)=>`<button class="pick ${q.s==null?'':i==c?'ok2':i==q.s?'ko2':''}" data-a="qa" data-v="${i}" ${q.s==null?'':'disabled'}>${x}</button>`).join('')}${q.s==null?'':`<p>${q.s==c?'Bonne réponse !':'Pas tout à fait. La bonne réponse : '+o[c]+'.'}</p><button class="btn" data-a="qn">${q.i+1==q.l.length?'Voir le résultat':'Question suivante'}</button>`}`};
+const chatH=()=>S.chat.map(m=>`<div class="bub ${m[0]?'me':'bt'}">${m[1]}</div>`).join('');
+V.ia=()=>`<h1>${anyP()?'Agent IA de ton prof':'Assistant IA'}</h1><p class="mu">Questions ${lim()} aujourd’hui. Réponses en français, arabe ou darija.</p>
+<div class="sc">${['Comment dériver une fonction ?','Explique les ondes','C’est quoi le pH ?','Aide-moi à réviser'].map(x=>`<button class="chip" data-a="ask" data-v="${x}">${x}</button>`).join('')}</div>
+<div class="card"><div id="chat">${chatH()}</div><div class="row" style="margin-top:8px"><input type="text" id="qi" placeholder="Écris ta question…" aria-label="Ta question"><button class="btn" data-a="send">Envoyer</button></div></div>
+${anyP()?'':`<p class="mu" style="margin-top:12px">Besoin de plus ? L’agent IA de ton prof répond sans limite en premium.</p>`}`;
+V.progress=()=>{const w=SU.flatMap(s=>s.ch.map((c,i)=>({s,c,i,p:s.p[i]}))).filter(x=>x.p<35).sort((a,b)=>a.p-b.p),d=[10,25,15,40,30,55,20],P=anyP();
+const plan=w.concat(w).slice(0,5).map((x,i)=>`<div class="row" style="padding:8px 0;border-bottom:1px solid var(--ln)"><b style="width:44px">${['Lun','Mar','Mer','Jeu','Ven'][i]}</b><div class="sp">${x.c}<div class="mu">${x.s.n} · 20 min</div></div></div>`).join('');
+return `<h1>Ma progression</h1><div class="g"><div class="card row"><svg width="110" height="110" viewBox="0 0 100 100" role="img" aria-label="${tot()} %"><circle cx="50" cy="50" r="42" fill="none" stroke="var(--ti)" stroke-width="12"/><circle cx="50" cy="50" r="42" fill="none" stroke="var(--pri)" stroke-width="12" stroke-linecap="round" stroke-dasharray="${tot()*2.64} 264" transform="rotate(-90 50 50)"/><text x="50" y="57" text-anchor="middle" font-size="22" font-weight="800" fill="var(--ink)">${tot()}%</text></svg><div><b>Programme couvert</b><div class="mu">Progression moyenne</div></div></div>
+<div class="card"><b>Minutes d’étude cette semaine</b><div class="bars" style="margin-top:12px">${d.map((x,i)=>`<div><i style="height:${x*1.6}px"></i>${'LMMJVSD'[i]}</div>`).join('')}</div></div></div>
+<h2>Par matière</h2><div class="card">${SU.map(s=>`<div style="margin-bottom:10px"><div class="row"><span class="sp">${s.n}</span><b>${avg(s)} %</b></div>${bar(avg(s),s.c)}</div>`).join('')}</div>
+<h2 style="margin-top:20px">Plan de révision ${P?'':lock}</h2><div class="card" style="position:relative"><div class="${P?'':'blur'}">${plan}</div>${P?'':`<div style="position:absolute;inset:0;display:grid;place-items:center;text-align:center"><div><b>Un plan fait pour toi</b><p class="mu">Basé sur tes points faibles et ta date d’examen.</p><button class="btn a" data-a="go" data-v="premium">Débloquer</button></div></div>`}</div>
+<h2 style="margin-top:20px">Alertes</h2>${w.slice(0,3).map(x=>`<div class="card row" style="margin-bottom:8px"><div class="sp"><b>${x.c}</b><div class="mu">${x.s.n} · seulement ${x.p} %</div></div><button class="btn s" data-a="chap" data-v="${x.s.id}:${x.i}">Réviser</button></div>`).join('')}`};
+V.premium=()=>{const n=S.sel.length,PM=[['cash','Espèces en point de proximité'],['wallet','Portefeuille mobile'],['card','Carte bancaire']];
+return `<h1>Premium</h1><p class="mu">Les cours restent gratuits. Le premium finance l’accompagnement de ton prof.</p>
+<div class="g"><div class="card"><h3>Gratuit</h3><div class="big">0 DH</div><p class="mu">Tous les cours, quiz, annales et examens blancs · test de niveau · assistant IA (10 questions par jour)</p></div>
+<div class="card" style="border:2px solid var(--ac)"><h3>Premium</h3><div class="big">100 DH <span class="mu">par matière et par mois</span></div><p class="mu">Agent IA du prof sans limite · capsule vidéo hebdomadaire · plan de révision · rapport mensuel aux parents · pack 3 matières : 250 DH</p></div></div>
+<div class="card"><h3>Choisis tes matières</h3>${SU.map(s=>`<label class="opt"><input type="checkbox" data-a="selsub" data-v="${s.id}" ${isP(s.id)?'checked disabled':S.sel.includes(s.id)?'checked':''}><span class="sp">${s.n}</span>${isP(s.id)?'<span class="ok">Actif</span>':'<span class="mu">100 DH</span>'}</label>`).join('')}
+<h3 style="margin-top:16px">Paiement par les parents</h3>${PM.map(p=>`<label class="opt"><input type="radio" name="pay" data-a="pay" data-v="${p[0]}" ${S.pay==p[0]?'checked':''}>${p[1]}</label>`).join('')}
+<div class="row w" style="margin-top:14px"><div class="sp"><div class="mu">Total mensuel${n==3?' (pack 3 matières)':''}</div><div class="big">${price(n)} DH</div></div><button class="btn a" data-a="act" ${n?'':'disabled'}>Activer</button></div></div>
+<div class="card" style="margin-top:12px;background:var(--ti)"><b>Bourse Zid</b><p class="mu" style="margin-bottom:8px">Pour 10 abonnements payés, 1 abonnement est offert à un élève de famille modeste. Prof et agent IA inclus.</p><button class="btn s" data-a="bourse">Demander une bourse</button></div>`};
+V.parents=()=>{const P=anyP();return `<h1>Espace parents ${P?'':lock}</h1><p class="mu">Chaque mois, un rapport simple arrive sur WhatsApp. ${P?'':'Ci-dessous, un exemple.'}</p>
+<div class="wa">*Zid School · Rapport de novembre 2026*\nBonjour, voici les progrès de Yassine :\n\n• Chapitres terminés : 7\n• Moyenne aux quiz : 74 %\n• Étude : 11 h ce mois-ci\n• À renforcer : Suites numériques, Intégrales\n\nConseil : 20 minutes par jour sur les Intégrales. Le Pr. Amina a répondu à 3 de ses questions.</div>
+<div class="row w" style="margin:16px 0">${P?`<button class="btn" data-a="wa">Envoyer par WhatsApp</button>`:`<button class="btn a" data-a="go" data-v="premium">Activer pour mon enfant</button>`}<button class="btn s" data-a="dl" data-v="Le rapport PDF">Télécharger</button></div>
+<div class="g"><div class="card"><b>Moins cher que le soutien</b><p class="mu">100 DH par matière, au lieu de 300 à 1 500 DH par mois pour des cours en groupe.</p></div><div class="card"><b>Service client WhatsApp</b><p class="mu">Une question sur l’abonnement ou le paiement ? Écris-nous, on répond.</p></div></div>`};
+const R=()=>{const v=S.v=='lesson'?'courses':S.v,m=(a)=>a.map(n=>`<button class="nv" data-a="go" data-v="${n[0]}" ${v==n[0]?'aria-current="page"':''}><b>${n[2]}</b>${n[1]}</button>`).join('');
+$('#bn').innerHTML=m(NAV);$('#sn').innerHTML=m(NAV)+`<hr style="width:100%;border:0;border-top:1px solid var(--ln)">`+m(NAV2)+`<p class="mu" style="margin-top:20px">Prototype · données fictives</p>`;
+$('#m').innerHTML=V[S.v]();$('#lowb').setAttribute('aria-pressed',S.low);$('#lowb').textContent=S.low?'Low-data activé':'Mode low-data';$('#premb').textContent=anyP()?'Premium actif':'Passer en premium';
+const c=$('#chat');if(c)c.scrollTop=c.scrollHeight};
+const go=v=>{if(location.hash!='#'+v)location.hash=v;else{S.v=v;R()}};
+addEventListener('hashchange',()=>{const v=location.hash.slice(1);S.v=V[v]?v:'home';scrollTo(0,0);R()});
+const send=t=>{t=t.trim();if(!t)return;if(!anyP()&&S.ia>=10){toast('Limite du jour atteinte. Passe en premium pour continuer.');return}
+S.ia++;save();S.chat.push([1,t]);R();setTimeout(()=>{S.chat.push([0,ask(t)]);if(S.v=='ia')R()},650)};
+const A={go,low:()=>{S.low=!S.low;save();R();toast(S.low?'Mode low-data : vidéos remplacées par audio et texte':'Mode normal')},
+sub:v=>{S.sub=v;go('courses');R()},chap:v=>{const[a,b]=v.split(':');S.sub=a;S.ch=+b;S.tab='video';S.pl=false;S.v='lesson';location.hash='lesson'},
+tab:v=>{S.tab=v;R()},play:()=>{S.pl=!S.pl;R()},corr:v=>{S.open[v]=1;R()},dl:v=>toast(v+' : téléchargement lancé (démo)'),
+capsule:v=>isP(v)?toast('Lecture de la capsule (démo)'):(toast('La capsule du prof est réservée au premium'),go('premium')),
+qs:v=>{S.q={l:v=='lvl'?['maths','physique','svt'].flatMap(k=>BANK[k].slice(0,2)):BANK[v],i:0,s:null,sc:0};go('quiz');R()},
+qa:v=>{const q=S.q;if(q.s!=null)return;q.s=+v;if(q.s==q.l[q.i][2])q.sc++;R()},
+qn:()=>{const q=S.q;if(q.i+1>=q.l.length)q.done=1;else{q.i++;q.s=null}R()},qq:()=>{S.q=null;R()},
+send:()=>{const i=$('#qi');send(i.value)},ask:v=>send(v),
+selsub:v=>{S.sel=S.sel.includes(v)?S.sel.filter(x=>x!=v):[...S.sel,v];R()},pay:v=>{S.pay=v},
+act:()=>{const n=S.sel.length;S.prem=[...S.prem,...S.sel];S.sel=[];save();R();toast(`Premium activé pour ${n} matière${n>1?'s':''}. Merci !`)},
+bourse:()=>toast('Demande envoyée. Une école ou association partenaire te recontacte.'),wa:()=>toast('Rapport envoyé sur WhatsApp (démo)')};
+document.addEventListener('click',e=>{const t=e.target.closest('[data-a]');if(!t||t.type=='checkbox'||t.type=='radio')return;A[t.dataset.a]&&A[t.dataset.a](t.dataset.v)});
+document.addEventListener('change',e=>{const t=e.target;if(t.dataset&&t.dataset.a&&A[t.dataset.a])A[t.dataset.a](t.dataset.v)});
+document.addEventListener('keydown',e=>{if(e.key=='Enter'&&e.target.id=='qi')A.send()});
+(()=>{const v=location.hash.slice(1);S.v=V[v]?v:'home';R()})();
+</script></body></html>
