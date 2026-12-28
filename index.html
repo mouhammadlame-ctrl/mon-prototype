@@ -157,7 +157,7 @@ cpt:[[`Quelle égalité est fondamentale en comptabilité ?`,['Actif = Passif','
 his:[[`Année de l’indépendance du Maroc ?`,['1912','1956','1975','1999'],1,`Le Maroc retrouve son indépendance en 1956.`],[`Le traité de Fès (1912) a instauré…`,['le protectorat','la République','l’indépendance','l’union douanière'],0,`Il a établi le protectorat français.`]]};
 /* ===== STATE : objet D (profil, progression, historique, badges) + Store (persistance, à remplacer par Supabase) ===== */
 /* ===== CONFIG : à remplir à l'étape 2 (voir supabase/SETUP.md). Vide = mode démo local. La clé anon est publique ; ne jamais mettre la clé service_role ici. ===== */
-const CONFIG={SUPABASE_URL:'https://itigsoojhvbpkm.supabase.co',SUPABASE_ANON_KEY:'sb_publishable_Z33QB7XE5GbqydNTXYb6qA_vActd6oY'};
+const CONFIG={SUPABASE_URL:'https://itigsoojhvbpkmojrjdd.supabase.co',SUPABASE_ANON_KEY:'sb_publishable_Z33QB7XE5GbqydNTXYb6qA_vActd6oY'};
 const MODE=CONFIG.SUPABASE_URL&&CONFIG.SUPABASE_ANON_KEY?'supabase':'demo';
 const sb=(window.supabase&&CONFIG.SUPABASE_URL&&CONFIG.SUPABASE_ANON_KEY)?window.supabase.createClient(CONFIG.SUPABASE_URL,CONFIG.SUPABASE_ANON_KEY):null;
 const Store={read:()=>localStorage.getItem(KEY),write:s=>localStorage.setItem(KEY,s),clear:()=>localStorage.removeItem(KEY)};
