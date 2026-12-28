@@ -114,7 +114,8 @@ button,input,select,textarea{font-family:inherit}
 <button class="btn" id="prb" data-a="go" data-v="premium">Premium</button><button class="chip" id="lob" data-a="logout">Déconnexion</button></header>
 <div class="shell"><nav class="side" id="sn" aria-label="Navigation"></nav><main id="m" tabindex="-1"></main></div>
 <nav class="bot" id="bn" aria-label="Navigation principale"></nav><div id="t" role="status" aria-live="polite"></div>
-<script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+ <script>
 'use strict';
 window.addEventListener('error',e=>{const m=document.getElementById('m');if(m&&!m.innerHTML.trim())m.innerHTML='<div class="card"><h3>Erreur de chargement</h3><p>'+String(e.message).replace(/</g,'&lt;')+'</p></div>'});
 /* ===== Utilitaires ===== */
@@ -156,8 +157,9 @@ cpt:[[`Quelle égalité est fondamentale en comptabilité ?`,['Actif = Passif','
 his:[[`Année de l’indépendance du Maroc ?`,['1912','1956','1975','1999'],1,`Le Maroc retrouve son indépendance en 1956.`],[`Le traité de Fès (1912) a instauré…`,['le protectorat','la République','l’indépendance','l’union douanière'],0,`Il a établi le protectorat français.`]]};
 /* ===== STATE : objet D (profil, progression, historique, badges) + Store (persistance, à remplacer par Supabase) ===== */
 /* ===== CONFIG : à remplir à l'étape 2 (voir supabase/SETUP.md). Vide = mode démo local. La clé anon est publique ; ne jamais mettre la clé service_role ici. ===== */
-const CONFIG={SUPABASE_URL:'https://itigsoojhvbpkmojrjdd.supabase.co',SUPABASE_ANON_KEY:'sb_publishable_Z33QB7XE5GbqydNTXYb6qA_vActd6oY'};
+const CONFIG={SUPABASE_URL:'https://itigsoojhvbpkm.supabase.co',SUPABASE_ANON_KEY:'sb_publishable_Z33QB7XE5GbqydNTXYb6qA_vActd6oY'};
 const MODE=CONFIG.SUPABASE_URL&&CONFIG.SUPABASE_ANON_KEY?'supabase':'demo';
+const sb=(window.supabase&&CONFIG.SUPABASE_URL&&CONFIG.SUPABASE_ANON_KEY)?window.supabase.createClient(CONFIG.SUPABASE_URL,CONFIG.SUPABASE_ANON_KEY):null;
 const Store={read:()=>localStorage.getItem(KEY),write:s=>localStorage.setItem(KEY,s),clear:()=>localStorage.removeItem(KEY)};
 const KEY='zid-school-v3';let saveOK=true;
 const defaults=()=>({name:'Yassine',lvl:'bac',fil:'sp',theme:'auto',big:false,low:false,notif:{daily:true,report:true,alerts:true},prem:[],pay:'cash',paid:0,P:{},hist:[],act:[],days:[],week:{},qs:{},iaN:0,iaD:dk(),chat:[],onb:false,cur:null,goal:120,demo:true,session:null,viewed:[],badges:[],chats:{},iaT:[],iaTot:0,students:[],teachers:[],resources:[],capsules:[],agents:[]});
@@ -402,7 +404,7 @@ Object.assign(A,{
  logout(){D.session=null;AU='login';save();go('landing')},
  demo(v){D.session=v=='student'?{role:'student'}:v=='admin'?{role:'admin'}:{role:'teacher',id:(D.teachers.find(t=>t.status=='validated')||D.teachers[0]).id};save();enter()},
  au(v){AU=v;ERR='';FV={};R()},
- login(){const e=val('lg-e').trim().toLowerCase(),p=val('lg-p');ERR='';keep([]);let t,s;
+ login(){const e=val('lg-e').trim().toLowerCase(),p=val('lg-p');ERR='';keep([]);if(!emailOK(e)||p.length<4){ERR='Saisis un e-mail valide et un mot de passe de 4 caractères minimum.';return R()}if(!sb){let t,s;if(e=='admin@zid.school')D.session={role:'admin'};else if(t=D.teachers.find(x=>x.email==e))D.session={role:'teacher',id:t.id};else if(s=D.students.find(x=>x.email==e)){if(s.id!='me'){ERR='Ce compte figure dans la liste de démonstration. Utilise yassine@demo.zid ou crée un compte élève.';return R()}D.session={role:'student'}}else{ERR='Compte introuvable. Crée un compte ou utilise l’accès rapide.';return R()}save();return enter()}sb.auth.signInWithPassword({email:e,password:p}).then(async({data,error})=>{if(error){ERR='Connexion impossible : '+error.message;return R()}const uid=data.user.id;const{data:prof,error:pe}=await sb.from('profiles').select('role,first_name,last_name,level,track').eq('id',uid).single();if(pe||!prof){ERR='Profil introuvable dans profiles.';return R()}if(prof.role==='admin')D.session={role:'admin',uid};else if(prof.role==='teacher')D.session={role:'teacher',id:uid};else{D.session={role:'student',uid};if(prof.first_name)D.name=prof.first_name;if(prof.level)D.lvl=prof.level;if(prof.track)D.fil=prof.track}save();enter()})},
   if(!emailOK(e)||p.length<4){ERR='Saisis un e-mail valide et un mot de passe de 4 caractères minimum (démo).';return R()}
   if(e=='admin@zid.school')D.session={role:'admin'};else if(t=D.teachers.find(x=>x.email==e))D.session={role:'teacher',id:t.id};
   else if(s=D.students.find(x=>x.email==e)){if(s.id!='me'){ERR='Ce compte figure dans la liste de démonstration. Utilise yassine@demo.zid ou crée un compte élève.';return R()}D.session={role:'student'}}
